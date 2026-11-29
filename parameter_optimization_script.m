@@ -3,7 +3,7 @@ clc, clear, close all
 %% PART ONE - FIT TO FIGURE 8 DATA
 
 % load figure8 data
-
+load('processed_data/figure8.mat')
 
 % fmincon call
 
@@ -12,7 +12,7 @@ clc, clear, close all
 %% PART TWO - FIT TO BOX DATA
 
 % load boxdrill data
-
+load('processed_data/boxdrill.mat')
 
 % fmincon call
 
@@ -20,7 +20,7 @@ clc, clear, close all
 %% PART THREE - FIT TO SINE WAVE
 
 % load sinewave data
-
+load('processed_data/sinewave.mat')
 
 % fmincon call
 
