@@ -6,6 +6,22 @@ clc, clear, close all
 load('processed_data/figure8.mat')
 
 % create demo plot
+figure(1)
+hold on
+plot(stateEstData(:,2), stateEstData(:,3), 'LineWidth', 2, 'DisplayName', 'Position data')
+axis equal
+grid on
+title('figure8')
+xlabel('X [m]'), ylabel('Y [m]')
+legend()
+
+% set up data variables
+xhat = stateEstData(:, 2:7);
+u = motorData(:, 2:end);
+N = size(xhat,1);
+t = stateEstData(:,1);
+dt = diff(t(1:2));
+T = t(end);
 
 % fmincon call
 
@@ -16,6 +32,16 @@ load('processed_data/figure8.mat')
 % load boxdrill data
 load('processed_data/boxdrill.mat')
 
+% create demo plot
+figure(2)
+hold on
+plot(poseData(:,2), poseData(:,3), 'LineWidth', 2, 'DisplayName', 'Position data')
+axis equal
+grid on
+title('boxdrill')
+xlabel('X [m]'), ylabel('Y [m]')
+legend()
+
 % fmincon call
 
 
@@ -24,12 +50,22 @@ load('processed_data/boxdrill.mat')
 % load sinewave data
 load('processed_data/sinewave.mat')
 
+% create demo plot
+figure(3)
+hold on
+plot(poseData(:,2), poseData(:,3), 'LineWidth', 2, 'DisplayName', 'Position data')
+axis equal
+grid on
+title('sinewave')
+xlabel('X [m]'), ylabel('Y [m]')
+legend()
+
 % fmincon call
 
 
 %% example
 % define global variables
-global dt; global t; global u; global xhat;
+%global dt; global t; global u; global xhat;
 
 % initialize data and time parameters
 data = readmatrix("HW2p3data.txt");
