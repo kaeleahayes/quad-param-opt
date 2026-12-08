@@ -5,6 +5,8 @@ clc, clear, close all
 % load figure8 data
 load('processed_data/figure8.mat')
 
+% create demo plot
+
 % fmincon call
 
 
