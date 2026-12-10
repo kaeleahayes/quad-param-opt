@@ -19,11 +19,11 @@ legend()
 xdata = [stateEstData(:, 2:4)];
 thetadata = [stateEstData(:,5:7)];
 u = motorData(:, 2:end);
-N = size(xhat,1);
+N = size(xdata,1);
+xhat = [xdata zeros(N,3) thetadata zeros(N,3)];
 t = stateEstData(:,1);
 dt = diff(t(1:2));
 T = t(end);
-xhat = [xdata zeros(N,3) thetadata zeros(N,3)];
 
 % Set up optimization parameters
 A = [];
@@ -39,10 +39,13 @@ xpi0(N+1,:) = [0.0183 zeros(1, 11)];
 xpi0(1,:) = xhat(1,:);
 
 for j = 2:N
+    if j == 226
+        []
+    end
     % stack states, inputs, parameters into vector
-    xupvec = [xpi0(j-1,:), u(j-1,:), xpi0(N+1,1)];
+    xupvec = [xpi0(j-1,:), u(j-1,:), xpi0(N+1,1)]
     % use model dynamics to update xpi0 at next time step
-    xpi0(j,:) = xpi0(j-1,1:12) + (dt.*modeldd(xupvec));
+    xpi0(j,:) = xpi0(j-1,1:12) + (dt.*dynamics_function(xupvec));
 end
 
 % fmincon settings
