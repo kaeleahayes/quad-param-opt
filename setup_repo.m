@@ -7,3 +7,4 @@ clc, clear, close all
 %% Add appropriate project folders to path
 addpath('optimization_functions')
 addpath('processed_data')
+addpath('utilities')

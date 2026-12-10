@@ -55,7 +55,7 @@ function [xdot] = dynamics_function(xupvec)
     skew_ang_vel = reshape([z; w(3,:); -w(2,:); ...
                             -w(3,:); z; w(1,:); ...
                             w(2,:); -w(1,:); z], 3, 3, N);
-    obj.d_orientation = pagemtimes(R, skew_ang_vel);
+    theta_dot = pagemtimes(R, skew_ang_vel);
 
     % update delta angular velocity
     obj.d_angular_velocity = obj.J \ (Mvec - cross(w, obj.J*w, 1) ...
@@ -64,9 +64,8 @@ function [xdot] = dynamics_function(xupvec)
     obj = obj.calcCurrent(w_rotor);
     obj.energy_resource = obj.energy_resource.battDynamics(dt, obj);
 
-    % update all states with forward euler
-    obj.position = obj.position + dt.*obj.d_position;
-    obj.orientation = R + dt_p.*obj.d_orientation;
-    obj.angular_velocity = w + dt.*obj.d_angular_velocity;
+
+
+    xdot = []
 end
 
