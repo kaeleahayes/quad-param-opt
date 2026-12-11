@@ -9,14 +9,14 @@ function [xdot] = dynamics_function(xupvec)
 %           number of states, inputs, and parameters respectively
 %
 %   OUTPUTS: 
-%       - xdot: the resulting state derivatives transposed to a column 
+%       - xdot: the resulting state derivatives transposed to a row 
 %           vector for correct data handling
 
     % for simplicity, unpack xupvec into states, inputs, and parameters
     states = xupvec(1,1:12);
     pos = states(1:3)';
     vel = states(4:6)';
-    orientation = angles_to_r_matrix(states(7:9))';
+    orientation = angles_to_r_matrix(states(7:9));
     angular_vel = states(10:12)';
     raw_PWM = xupvec(1,13:16);
     rotor_drag = xupvec(end);
@@ -45,6 +45,7 @@ function [xdot] = dynamics_function(xupvec)
     % convert raw PWM values into rotor speeds
     a = 0.032;
     b = -108.736;
+    %b_i = 1.0e+02 *[-1.671641171416325  -1.735666771416326  -2.012479571416325  -0.973887571416325];
     w_rotor = a*raw_PWM + b;
 
     neg_idx = w_rotor < 0;
@@ -56,7 +57,7 @@ function [xdot] = dynamics_function(xupvec)
     dpos = vel;
 
     % define force and moment relationships with rotor speed
-    Ftot = kF*sum(w_rotor.^2)        
+    Ftot = kF*sum(w_rotor.^2);        
     dist = l/sqrt(2);
     Mvec = [kF*dist*([-1 1 1 -1])*w_rotor.^2
             kF*dist*([-1 -1 1 1])*w_rotor.^2
