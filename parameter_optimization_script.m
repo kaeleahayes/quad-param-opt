@@ -2,6 +2,8 @@ clc, clear, close all
 
 %% PART ONE - FIT TO FIGURE 8 DATA
 
+global xhat; global u;
+
 % load figure8 data
 load('processed_data/figure8.mat')
 
@@ -54,7 +56,7 @@ ub = [];
 
 % prepare x for passing in
 xpi0 = ones(N+1, 12);
-xpi0(N+1,:) = [0.075 zeros(1, 11)];
+xpi0(N+1,:) = [0.0183 zeros(1, 11)];
 xpi0(1,:) = xhat(1,:);
 
 for j = 2:N
@@ -89,7 +91,12 @@ legend
 % fmincon settings
 nonlcon = @quadcopter_dynamics;
 cost = @cost_function;
-options = optimoptions(@fmincon,'Algorithm','sqp','MaxIterations',1500);
+options = optimoptions('fmincon','Algorithm','interior-point', ...
+    'HessianApproximation','lbfgs', ...
+    'SubproblemAlgorithm','cg', ...
+    'ScaleProblem',true, ...
+    'MaxIterations',150,'OptimalityTolerance',1e-4,'ConstraintTolerance',1e-4, ...
+    'Display', 'iter');
 options.MaxFunctionEvaluations = 200000;
 
 % call fmincon
