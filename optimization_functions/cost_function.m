@@ -15,12 +15,12 @@ function J = cost_function(xi)
 
     % code based on given MATLAB solution to homework problem
     N = length(xi)-1;
-    Q = diag([2, 2, 1, 2, 2, 1, 0, 0, 0, 0, 0, 0]); % fix Q later to match appropriate state dimension
+    Q = diag([2, 2, 1, 2, 2, 1]); % fix Q later to match appropriate state dimension
     J = 0;
     
     % fix xi/xhat indexing to match correct state dimension
     for i = 1:N
-        J = J + dt*(xi(i,1:12) - xhat(i,1:12))*Q*(xi(i,1:12) - xhat(i,1:12))';
+        J = J + dt*(xi(i,1:6) - xhat(i,1:6))*Q*(xi(i,1:6) - xhat(i,1:6))';
     end
 
 end
