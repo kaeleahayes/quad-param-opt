@@ -6,7 +6,8 @@ To generate the graphics included in the project final report, assuming you have
 1. Clone the repository to your machine
 2. Open the repository root folder in MATLAB
 3. Run setup_repo.m.
-4. Run parameter_optimization_script.m.
+4. Run parameter_optimization_script.m to obtain the three main 'results' plots (Figures 2 and 3).
+5. Run horizon_length_sweep.m to get the two 'average over horizon sweep' plots (Figure 4). This one will take a while to due to the quantity of optimization problems being run.
 
 ### Processing flight data
 After recording required flight data, store the resulting rosbag in raw_flight_data. The script parse_rosbag.py reads the topics from the rosbag and reformats the data into .csv files usable by the parameter optimization code.
